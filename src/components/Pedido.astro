@@ -1,0 +1,179 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { imagenProducto, productosOrdenados } from "../lib/productos";
+import { limpiarPresentacion, whatsapp, mensajeProducto } from "../lib/contacto";
+
+const productos = (await productosOrdenados()).map((p) => ({
+   id: p.id,
+   titulo: p.data.title,
+   imagen: imagenProducto(p.data.mainImg),
+   presentaciones: p.data.variants.map(limpiarPresentacion),
+}));
+const inicial = productos[0];
+---
+
+<section id="pedido" class="border-t border-rule bg-chalk" aria-labelledby="pedido-titulo">
+   <div class="mx-auto grid max-w-page gap-10 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-14">
+      <div class="flex flex-col justify-center">
+         <h2 id="pedido-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)] text-ink">
+            Armá tu <span class="text-leaf">pedido</span>
+         </h2>
+         <p class="mb-8 mt-5 max-w-[34rem] text-lg leading-relaxed text-ink-soft">
+            Elegí producto, presentación y cantidad. Te abrimos WhatsApp con el mensaje listo para enviar, y te
+            respondemos con precio y disponibilidad.
+         </p>
+            <form
+               class="weave w-full border-2 border-ink/85 p-5 shadow-[0_18px_40px_-24px_rgb(19_50_77/0.45)] sm:p-6"
+               data-pedido
+               action={whatsapp()}
+               target="_blank"
+            >
+               <fieldset>
+                  <legend class="type-label mb-3 text-sm text-ink-soft">Producto</legend>
+                  <div class="flex flex-wrap gap-2">
+                     {
+                        productos.map((p, i) => (
+                           <label class="chip">
+                              <input type="radio" name="producto" value={p.id} data-titulo={p.titulo} checked={i === 0} />
+                              {p.titulo}
+                           </label>
+                        ))
+                     }
+                  </div>
+               </fieldset>
+
+               <fieldset class="mt-5">
+                  <legend class="type-label mb-3 text-sm text-ink-soft">Presentación</legend>
+                  {
+                     productos.map((p, i) => (
+                        <div class:list={["flex flex-wrap gap-2", i !== 0 && "hidden"]} data-presentaciones={p.id}>
+                           {p.presentaciones.map((v, j) => (
+                              <label class="chip tabular">
+                                 <input type="radio" name={`presentacion-${p.id}`} value={v} checked={j === 0} />
+                                 {v}
+                              </label>
+                           ))}
+                        </div>
+                     ))
+                  }
+               </fieldset>
+
+               <div class="mt-6 flex flex-wrap items-end gap-3">
+                  <label class="block">
+                     <span class="type-label mb-2 block text-sm text-ink-soft">Cantidad</span>
+                     <input
+                        type="number"
+                        name="cantidad"
+                        min="1"
+                        max="999"
+                        value="1"
+                        inputmode="numeric"
+                        class="field tabular w-24 !py-2.5 text-center text-lg font-semibold"
+                     />
+                  </label>
+                  <button type="submit" class="btn-leaf flex-1 !py-3.5 text-lg sm:flex-none">
+                     <Icon name="whatsapp" />
+                     Pedir por WhatsApp
+                  </button>
+               </div>
+               <p class="mt-4 text-sm leading-snug text-ink-soft" aria-live="polite">
+                  <span class="font-semibold text-ink">Mensaje:</span>
+                  <span data-preview>{mensajeProducto(inicial.titulo, inicial.presentaciones[0])}</span>
+               </p>
+            </form>
+      </div>
+
+      <!-- La bolsa real del producto elegido -->
+      <figure class="relative min-h-[24rem] overflow-hidden bg-leaf-ink lg:min-h-[34rem]">
+         {
+            productos
+               .filter((p, i, arr) => arr.findIndex((q) => q.imagen === p.imagen) === i)
+               .map((p, i) => (
+                  <Image
+                     src={p.imagen}
+                     alt={`Bolsa de DiatomiD ${p.titulo}`}
+                     widths={[480, 760, 1100]}
+                     sizes="(min-width: 1024px) 40vw, 100vw"
+                     loading="eager"
+                     decoding="async"
+                     fetchpriority={i === 0 ? "high" : "auto"}
+                     class:list={["sack-img absolute inset-0 h-full w-full object-cover", i === 0 && "is-active"]}
+                     data-img={productos.filter((q) => q.imagen === p.imagen).map((q) => q.id).join(" ")}
+                  />
+               ))
+         }
+         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-leaf-ink/85 to-transparent px-6 pb-5 pt-16 text-white">
+            <span class="type-sack block text-4xl" data-caption>{inicial.titulo}</span>
+            <span class="text-sm text-white/80">Bolsa original DiatomiD</span>
+         </figcaption>
+      </figure>
+   </div>
+</section>
+
+<style>
+   .sack-img {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transition:
+         clip-path 650ms cubic-bezier(0.16, 1, 0.3, 1),
+         opacity 0s linear 650ms;
+   }
+   .sack-img.is-active {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      z-index: 1;
+      transition:
+         clip-path 650ms cubic-bezier(0.16, 1, 0.3, 1),
+         opacity 0s;
+   }
+   @media (prefers-reduced-motion: reduce) {
+      .sack-img,
+      .sack-img.is-active {
+         transition: none;
+      }
+   }
+</style>
+
+<script>
+   import { mensajeProducto, whatsapp } from "../lib/contacto";
+
+   const form = document.querySelector<HTMLFormElement>("[data-pedido]");
+   if (form) {
+      const preview = form.querySelector<HTMLElement>("[data-preview]")!;
+      const caption = document.querySelector<HTMLElement>("[data-caption]");
+      const imgs = document.querySelectorAll<HTMLElement>("[data-img]");
+
+      const estado = () => {
+         const prod = form.querySelector<HTMLInputElement>('input[name="producto"]:checked')!;
+         const pres = form.querySelector<HTMLInputElement>(`input[name="presentacion-${prod.value}"]:checked`);
+         const cant = Math.max(1, Math.min(999, parseInt((form.elements.namedItem("cantidad") as HTMLInputElement).value) || 1));
+         return { id: prod.value, titulo: prod.dataset.titulo!, pres: pres?.value, cant };
+      };
+
+      const mensaje = () => {
+         const { titulo, pres, cant } = estado();
+         if (!pres) return mensajeProducto(titulo);
+         const unidad = /kg/i.test(pres) ? `bolsa${cant > 1 ? "s" : ""} de ${pres}` : pres;
+         return `Hola! Quiero pedir DiatomiD ${titulo}: ${cant} ${unidad}. ¿Me pasan precio y envío?`;
+      };
+
+      const render = () => {
+         const { id, titulo } = estado();
+         form.querySelectorAll<HTMLElement>("[data-presentaciones]").forEach((g) => {
+            g.classList.toggle("hidden", g.dataset.presentaciones !== id);
+         });
+         imgs.forEach((img) => img.classList.toggle("is-active", img.dataset.img!.split(" ").includes(id)));
+         if (caption) caption.textContent = titulo;
+         preview.textContent = mensaje();
+      };
+
+      form.addEventListener("input", render);
+      form.addEventListener("change", render);
+      form.addEventListener("submit", (e) => {
+         e.preventDefault();
+         window.open(whatsapp(mensaje()), "_blank", "noopener");
+      });
+      render();
+   }
+</script>

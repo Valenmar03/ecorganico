@@ -1,17 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import { imagenProducto, productosOrdenados } from "../lib/productos";
-import { limpiarPresentacion, whatsapp, mensajeProducto } from "../lib/contacto";
+import { imagenProducto } from "../lib/productos";
+import { whatsapp } from "../lib/contacto";
 
-const productos = (await productosOrdenados()).map((p) => ({
-   id: p.id,
-   titulo: p.data.title,
-   imagen: imagenProducto(p.data.mainImg),
-   presentaciones: p.data.variants.map(limpiarPresentacion),
-}));
-const inicial = productos[0];
+const foto = imagenProducto("Insecticida.jpg");
 const banda = "Tierra de diatomeas · 100% natural · ";
+const pruebas = [
+   "Actúa por contacto: sin veneno ni residuos tóxicos",
+   "Insecticida aprobado por SENASA para producción orgánica",
+   "Seguro para personas, animales y plantas",
+];
 ---
 
 <section class="relative border-b border-rule bg-chalk" aria-labelledby="hero-titulo">
@@ -27,166 +26,48 @@ const banda = "Tierra de diatomeas · 100% natural · ";
          </p>
       </div>
 
-      <div class="flex flex-col justify-center px-5 pb-12 pt-10 sm:px-10 lg:px-14 lg:py-10 xl:px-20">
-         <h1 id="hero-titulo" class="type-sack text-[clamp(3.4rem,7.6vw,5.4rem)] text-ink">
+      <div class="flex flex-col justify-center px-5 pb-14 pt-10 sm:px-10 lg:px-14 lg:py-12 xl:px-20">
+         <h1 id="hero-titulo" class="type-sack text-[clamp(3.4rem,8vw,6rem)] text-ink">
             Controlá plagas <span class="text-leaf">sin químicos</span>
          </h1>
-         <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-ink-soft md:text-xl" style="font-stretch: 96%">
-            DiatomiD es tierra de diatomeas 100% natural. Sirve como insecticida, fertilizante, para sanidad
-            animal y como absorbente. Elegí producto y presentación, y te respondemos por WhatsApp.
+         <p class="mt-6 max-w-[36rem] text-lg leading-relaxed text-ink-soft md:text-xl" style="font-stretch: 96%">
+            DiatomiD es tierra de diatomeas: un mineral 100% natural, hecho de algas fosilizadas. Sirve como
+            insecticida, fertilizante, para sanidad animal y como absorbente industrial.
          </p>
-
-         <form
-            class="weave mt-8 max-w-[38rem] border-2 border-ink/85 p-5 shadow-[0_18px_40px_-24px_rgb(19_50_77/0.45)] sm:p-6"
-            data-pedido
-            action={whatsapp()}
-            target="_blank"
-         >
-            <fieldset>
-               <legend class="type-label mb-3 text-sm text-ink-soft">Producto</legend>
-               <div class="flex flex-wrap gap-2">
-                  {
-                     productos.map((p, i) => (
-                        <label class="chip">
-                           <input type="radio" name="producto" value={p.id} data-titulo={p.titulo} checked={i === 0} />
-                           {p.titulo}
-                        </label>
-                     ))
-                  }
-               </div>
-            </fieldset>
-
-            <fieldset class="mt-5">
-               <legend class="type-label mb-3 text-sm text-ink-soft">Presentación</legend>
-               {
-                  productos.map((p, i) => (
-                     <div class:list={["flex flex-wrap gap-2", i !== 0 && "hidden"]} data-presentaciones={p.id}>
-                        {p.presentaciones.map((v, j) => (
-                           <label class="chip tabular">
-                              <input type="radio" name={`presentacion-${p.id}`} value={v} checked={j === 0} />
-                              {v}
-                           </label>
-                        ))}
-                     </div>
-                  ))
-               }
-            </fieldset>
-
-            <div class="mt-6 flex flex-wrap items-end gap-3">
-               <label class="block">
-                  <span class="type-label mb-2 block text-sm text-ink-soft">Cantidad</span>
-                  <input
-                     type="number"
-                     name="cantidad"
-                     min="1"
-                     max="999"
-                     value="1"
-                     inputmode="numeric"
-                     class="field tabular w-24 !py-2.5 text-center text-lg font-semibold"
-                  />
-               </label>
-               <button type="submit" class="btn-leaf flex-1 !py-3.5 text-lg sm:flex-none">
-                  <Icon name="whatsapp" />
-                  Pedir por WhatsApp
-               </button>
-            </div>
-            <p class="mt-4 text-sm leading-snug text-ink-soft" aria-live="polite">
-               <span class="font-semibold text-ink">Mensaje:</span>
-               <span data-preview>{mensajeProducto(inicial.titulo, inicial.presentaciones[0])}</span>
-            </p>
-         </form>
+         <ul class="mt-8 max-w-[36rem] border-t-2 border-ink">
+            {
+               pruebas.map((p) => (
+                  <li class="flex items-start gap-3 border-b border-rule py-3 text-[1.05rem] font-semibold leading-snug" style="font-stretch: 90%">
+                     <svg viewBox="0 0 24 24" width="22" height="22" class="mt-px shrink-0 text-leaf" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12l5 5l10 -10" />
+                     </svg>
+                     {p}
+                  </li>
+               ))
+            }
+         </ul>
+         <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#productos" class="btn-leaf !px-6 !py-3.5 text-lg">
+               Ver productos
+               <Icon name="arrow" size={20} />
+            </a>
+            <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="btn-line !px-6 !py-3 text-lg">
+               <Icon name="whatsapp" size={20} />
+               Consultar
+            </a>
+         </div>
       </div>
 
-      <!-- La bolsa real del producto elegido -->
       <figure class="relative min-h-[26rem] overflow-hidden bg-leaf-ink lg:min-h-0">
-         {
-            productos
-               .filter((p, i, arr) => arr.findIndex((q) => q.imagen === p.imagen) === i)
-               .map((p, i) => (
-                  <Image
-                     src={p.imagen}
-                     alt={`Bolsa de DiatomiD ${p.titulo}`}
-                     widths={[480, 760, 1100]}
-                     sizes="(min-width: 1024px) 40vw, 100vw"
-                     loading="eager"
-                     decoding="async"
-                     fetchpriority={i === 0 ? "high" : "auto"}
-                     class:list={["sack-img absolute inset-0 h-full w-full object-cover", i === 0 && "is-active"]}
-                     data-img={productos.filter((q) => q.imagen === p.imagen).map((q) => q.id).join(" ")}
-                  />
-               ))
-         }
-         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-leaf-ink/85 to-transparent px-6 pb-5 pt-16 text-white">
-            <span class="type-sack block text-4xl" data-caption>{inicial.titulo}</span>
-            <span class="text-sm text-white/80">Bolsa original DiatomiD</span>
-         </figcaption>
+         <Image
+            src={foto}
+            alt="Bolsa de DiatomiD Insecticida de 20 kg"
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="absolute inset-0 h-full w-full object-cover"
+         />
       </figure>
    </div>
 </section>
-
-<style>
-   .sack-img {
-      opacity: 0;
-      clip-path: inset(100% 0 0 0);
-      transition:
-         clip-path 650ms cubic-bezier(0.16, 1, 0.3, 1),
-         opacity 0s linear 650ms;
-   }
-   .sack-img.is-active {
-      opacity: 1;
-      clip-path: inset(0 0 0 0);
-      z-index: 1;
-      transition:
-         clip-path 650ms cubic-bezier(0.16, 1, 0.3, 1),
-         opacity 0s;
-   }
-   @media (prefers-reduced-motion: reduce) {
-      .sack-img,
-      .sack-img.is-active {
-         transition: none;
-      }
-   }
-</style>
-
-<script>
-   import { mensajeProducto, whatsapp } from "../lib/contacto";
-
-   const form = document.querySelector<HTMLFormElement>("[data-pedido]");
-   if (form) {
-      const preview = form.querySelector<HTMLElement>("[data-preview]")!;
-      const caption = document.querySelector<HTMLElement>("[data-caption]");
-      const imgs = document.querySelectorAll<HTMLElement>("[data-img]");
-
-      const estado = () => {
-         const prod = form.querySelector<HTMLInputElement>('input[name="producto"]:checked')!;
-         const pres = form.querySelector<HTMLInputElement>(`input[name="presentacion-${prod.value}"]:checked`);
-         const cant = Math.max(1, Math.min(999, parseInt((form.elements.namedItem("cantidad") as HTMLInputElement).value) || 1));
-         return { id: prod.value, titulo: prod.dataset.titulo!, pres: pres?.value, cant };
-      };
-
-      const mensaje = () => {
-         const { titulo, pres, cant } = estado();
-         if (!pres) return mensajeProducto(titulo);
-         const unidad = /kg/i.test(pres) ? `bolsa${cant > 1 ? "s" : ""} de ${pres}` : pres;
-         return `Hola! Quiero pedir DiatomiD ${titulo}: ${cant} ${unidad}. ¿Me pasan precio y envío?`;
-      };
-
-      const render = () => {
-         const { id, titulo } = estado();
-         form.querySelectorAll<HTMLElement>("[data-presentaciones]").forEach((g) => {
-            g.classList.toggle("hidden", g.dataset.presentaciones !== id);
-         });
-         imgs.forEach((img) => img.classList.toggle("is-active", img.dataset.img!.split(" ").includes(id)));
-         if (caption) caption.textContent = titulo;
-         preview.textContent = mensaje();
-      };
-
-      form.addEventListener("input", render);
-      form.addEventListener("change", render);
-      form.addEventListener("submit", (e) => {
-         e.preventDefault();
-         window.open(whatsapp(mensaje()), "_blank", "noopener");
-      });
-      render();
-   }
-</script>
