@@ -1,0 +1,46 @@
+---
+// Ilustración de una diatomea céntrica, dibujada en línea: anillos, costillas radiales y poros (areolas).
+interface Props {
+   class?: string;
+}
+const { class: className = "" } = Astro.props;
+const R = 230;
+const anillos = [38, 70, 112, 160, 206];
+const costillas = Array.from({ length: 36 }, (_, i) => (i * Math.PI * 2) / 36);
+const poros: { x: number; y: number; r: number; lleno: boolean }[] = [];
+for (let r = 50; r <= 222; r += 11) {
+   if (anillos.some((a) => Math.abs(a - r) < 6)) continue;
+   const pr = 1.6 + (r / R) * 2.2;
+   const n = Math.floor((2 * Math.PI * r) / (pr * 3.4));
+   for (let k = 0; k < n; k++) {
+      const t = (k / n) * Math.PI * 2 + (r % 2 ? 0.04 : 0);
+      poros.push({ x: Math.cos(t) * r, y: Math.sin(t) * r, r: pr, lleno: (k + Math.round(r)) % 7 === 0 });
+   }
+}
+const roseta = Array.from({ length: 7 }, (_, i) => (i * Math.PI * 2) / 7);
+const f = (n: number) => n.toFixed(2);
+---
+
+<svg viewBox="-250 -250 500 500" class={className} role="img" aria-labelledby="diatomea-t">
+   <title id="diatomea-t">Ilustración de una diatomea vista al microscopio</title>
+   <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle r={R} stroke-width="3" />
+      <circle r={R - 9} stroke-width="1" opacity="0.6" />
+      {anillos.map((a) => <circle r={a} stroke-width="1.4" />)}
+      {
+         costillas.map((t) => (
+            <line
+               x1={f(Math.cos(t) * 38)}
+               y1={f(Math.sin(t) * 38)}
+               x2={f(Math.cos(t) * (R - 9))}
+               y2={f(Math.sin(t) * (R - 9))}
+               stroke-width="0.8"
+               opacity="0.55"
+            />
+         ))
+      }
+      {poros.map((p) => <circle cx={f(p.x)} cy={f(p.y)} r={f(p.r)} stroke-width="0.9" fill={p.lleno ? "currentColor" : "none"} />)}
+      {roseta.map((t) => <circle cx={f(Math.cos(t) * 18)} cy={f(Math.sin(t) * 18)} r="7" stroke-width="1.2" />)}
+      <circle r="5" fill="currentColor" />
+   </g>
+</svg>
