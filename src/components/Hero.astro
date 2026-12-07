@@ -108,7 +108,8 @@ const banda = "Tierra de diatomeas · 100% natural · ";
                      alt={`Bolsa de DiatomiD ${p.titulo}`}
                      widths={[480, 760, 1100]}
                      sizes="(min-width: 1024px) 40vw, 100vw"
-                     loading={i === 0 ? "eager" : "lazy"}
+                     loading="eager"
+                     decoding="async"
                      fetchpriority={i === 0 ? "high" : "auto"}
                      class:list={["sack-img absolute inset-0 h-full w-full object-cover", i === 0 && "is-active"]}
                      data-img={productos.filter((q) => q.imagen === p.imagen).map((q) => q.id).join(" ")}
