@@ -1,0 +1,65 @@
+---
+import Diatomea from "./Diatomea.astro";
+const puntos = [
+   {
+      t: "Acción física, no química",
+      d: "Sus partículas microscópicas dañan el exoesqueleto del insecto y lo deshidratan. No deja residuos tóxicos en las plantas tratadas.",
+   },
+   {
+      t: "Las plagas no generan resistencia",
+      d: "Como actúa de forma mecánica, el insecto no puede adaptarse al producto con el tiempo.",
+   },
+   {
+      t: "Apto para producción orgánica",
+      d: "El insecticida DiatomiD está aprobado por SENASA como insumo comercial apto para la producción orgánica.",
+   },
+];
+---
+
+<section id="como-actua" class="on-dark relative overflow-hidden bg-leaf-deep text-white" aria-labelledby="como-titulo">
+   <div class="mx-auto grid max-w-page items-center gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-14">
+      <figure class="relative mx-auto w-full max-w-[30rem]">
+         <Diatomea class="diatomea w-full text-sprout" />
+         <figcaption class="mt-4 text-center text-sm text-white/70">
+            Una diatomea al microscopio (ilustración). La tierra de diatomeas son estos esqueletos fósiles de algas,
+            molidos.
+         </figcaption>
+      </figure>
+
+      <div>
+         <h2 id="como-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)]">
+            Actúa por contacto, <span class="text-sprout">no por veneno</span>
+         </h2>
+         <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-white/85">
+            La tierra de diatomeas son restos fosilizados de algas unicelulares. Al microscopio, cada partícula es una
+            estructura de sílice llena de poros y bordes filosos: por eso absorbe líquidos y por eso los insectos no la
+            resisten.
+         </p>
+         <dl class="mt-10 divide-y divide-white/20 border-y border-white/20">
+            {
+               puntos.map((p) => (
+                  <div class="grid gap-1 py-5 sm:grid-cols-[15rem_1fr] sm:gap-8">
+                     <dt class="text-xl font-bold leading-snug" style="font-stretch: 85%">
+                        {p.t}
+                     </dt>
+                     <dd class="leading-relaxed text-white/80">{p.d}</dd>
+                  </div>
+               ))
+            }
+         </dl>
+      </div>
+   </div>
+</section>
+
+<style>
+   @media (prefers-reduced-motion: no-preference) {
+      .diatomea {
+         animation: girar 140s linear infinite;
+      }
+      @keyframes girar {
+         to {
+            transform: rotate(360deg);
+         }
+      }
+   }
+</style>

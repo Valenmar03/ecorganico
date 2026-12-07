@@ -2,11 +2,9 @@
 title: Insecticida
 supplier: DiatomiD
 description: Insecticida Organico 100% Tierra de Diatomeas.
+summary: Hormigas, cucarachas, pulgones, cochinillas y garrapatas, en la casa, la huerta y el cultivo.
+order: 1
 mainImg: Insecticida.jpg
-images: 
-    - Hola
-    - Chau
-    - Como Estas
 variants: 
     - 1 kg.
     - 5 kg.

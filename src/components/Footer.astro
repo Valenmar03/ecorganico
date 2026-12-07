@@ -1,53 +1,43 @@
 ---
-import { Image } from "astro:assets";
-const phoneNumber = "+5491159606813";
-const defaultMessage = encodeURIComponent(
-   "Hola! Me gustaría recibir más información sobre sus productos."
-);
-const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
+import { EMAIL, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
+const anio = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-800 text-gray-300 py-8">
-   <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
-      <!-- Sección: Información de Contacto -->
+<footer class="on-dark bg-ink-deep text-white/80">
+   <div class="mx-auto grid max-w-page gap-10 px-5 py-14 sm:px-10 md:grid-cols-[1.2fr_1fr_1fr] lg:px-14">
       <div>
-         <h3 class="text-xl font-bold mb-4 text-white">Contacto</h3>
-         <p><strong>Email:</strong> ecorganico.distribuidora@gmail.com</p>
-         <p><strong>Teléfono:</strong> +54 9 11 5960-6813</p>
-
-         <a
-            href={whatsappLink}
-            target="_blank"
-            class="flex items-center gap-2 hover:text-gray-200"
-            ><Image
-               src="/svg/Wpp.svg"
-               alt="WhatsApp Svg"
-               width={300}
-               height={300}
-               class="w-8"
-            /> WhatsApp
+         <a href="/" class="flex items-center gap-3 text-white">
+            <img src="/Logo.png" alt="" width="153" height="154" class="h-11 w-11" />
+            <span class="type-sack text-4xl">Ecorganico</span>
          </a>
+         <p class="mt-4 max-w-[22rem] text-sm leading-relaxed">
+            Distribuidora de DiatomiD, tierra de diatomeas para el campo, la huerta, los animales y la industria.
+         </p>
       </div>
-
-      <div>
-         <h3 class="text-xl font-bold mb-4 text-white">Enlaces Rápidos</h3>
+      <nav aria-label="Pie">
+         <p class="type-label mb-3 text-xs text-white/60">Sitio</p>
          <ul class="space-y-2">
-            <li><a href="#inicio" class="hover:text-green-400">Inicio</a></li>
+            <li><a href="/#productos" class="hover:text-sprout">Productos</a></li>
+            <li><a href="/#como-actua" class="hover:text-sprout">Cómo actúa</a></li>
+            <li><a href="/#nosotros" class="hover:text-sprout">Nosotros</a></li>
+            <li><a href="/#contacto" class="hover:text-sprout">Contacto</a></li>
+         </ul>
+      </nav>
+      <div>
+         <p class="type-label mb-3 text-xs text-white/60">Contacto</p>
+         <ul class="space-y-2">
             <li>
-               <a href="#productos" class="hover:text-green-400">Productos</a>
+               <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="tabular hover:text-sprout"
+                  >WhatsApp {TELEFONO_VISIBLE}</a
+               >
             </li>
-            <li>
-               <a href="#nosotros" class="hover:text-green-400">Nosotros</a>
-            </li>
-            <li>
-               <a href="#contacto" class="hover:text-green-400">Contacto</a>
-            </li>
+            <li><a href={`mailto:${EMAIL}`} class="break-words hover:text-sprout">{EMAIL}</a></li>
          </ul>
       </div>
    </div>
-
-   <!-- Línea de Separación -->
-   <div class="border-t border-gray-700 mt-8 text-center text-sm pt-4">
-      <p>&copy; Valentín Martinez 2024 Ecorganico. Derechos reservados.</p>
+   <div class="border-t border-white/10">
+      <p class="mx-auto max-w-page px-5 py-5 text-xs text-white/60 sm:px-10 lg:px-14">
+         © {anio} Ecorganico · Valentín Martinez. Todos los derechos reservados.
+      </p>
    </div>
 </footer>
