@@ -3,11 +3,11 @@ import Icon from "./Icon.astro";
 import { EMAIL, TELEFONO, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
 ---
 
-<section id="contacto" class="bg-chalk" aria-labelledby="contacto-titulo">
+<section id="contacto" class="border-t border-rule bg-sack" aria-labelledby="contacto-titulo">
    <div class="mx-auto grid max-w-page gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-2 lg:gap-20 lg:px-14">
       <div>
-         <h2 id="contacto-titulo" class="type-sack text-[clamp(2.4rem,4.6vw,3.75rem)] text-ink">
-            <em>Hablemos</em>
+         <h2 id="contacto-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)] text-ink">
+            <span class="text-leaf">Hablemos</span>
          </h2>
          <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-soft">
             Contanos qué necesitás o qué querés saber de DiatomiD. Escribinos por el canal que te quede más cómodo y te respondemos a la brevedad.
@@ -39,8 +39,8 @@ import { EMAIL, TELEFONO, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
          </ul>
       </div>
 
-      <form class="self-start border border-rule bg-white p-6 shadow-[0_24px_48px_-32px_rgb(23_51_31/0.35)] sm:p-8" data-contacto novalidate>
-         <h3 class="type-sack text-3xl text-ink">Dejanos tu mensaje</h3>
+      <form class="weave self-start border-2 border-ink/85 p-6 sm:p-8" data-contacto novalidate>
+         <h3 class="type-sack text-4xl text-ink">Dejanos tu mensaje</h3>
          <p class="mt-2 text-ink-soft">Lo enviamos por WhatsApp o por email, como prefieras.</p>
          <div class="mt-6 space-y-5">
             <label class="block">

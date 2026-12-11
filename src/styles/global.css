@@ -1,6 +1,4 @@
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @tailwind base;
 @tailwind components;
@@ -9,13 +7,13 @@
 @layer base {
    :root {
       --leaf: #17793a;
-      --ink: #17331f;
-      --chalk: #f7f5f0;
+      --ink: #13324d;
+      --chalk: #eef2ec;
       --sprout: #a6d66f;
       color-scheme: light;
       accent-color: var(--leaf);
       caret-color: var(--leaf);
-      scrollbar-color: #9aab96 var(--chalk);
+      scrollbar-color: #8fa48b var(--chalk);
    }
    html {
       scroll-behavior: smooth;
@@ -27,6 +25,8 @@
    }
    body {
       @apply bg-chalk text-ink antialiased;
+      font-stretch: 100%;
+      font-feature-settings: "ss01" off;
    }
    ::selection {
       background: var(--leaf);
@@ -50,33 +50,39 @@
 }
 
 @layer components {
-   /* Títulos: serif con peso, sin mayúsculas. */
+   /* La voz de la bolsa: grotesca angosta y pesada, como la impresión de los sacos. */
    .type-sack {
-      @apply font-serif;
-      font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-   }
-   .type-sack em {
-      @apply text-leaf;
-      font-weight: 500;
+      font-stretch: 68%;
+      font-weight: 820;
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
    }
    .type-label {
-      font-weight: 600;
+      font-stretch: 85%;
+      font-weight: 650;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
    }
    .tabular {
       font-variant-numeric: tabular-nums;
    }
+   /* Trama del polipropileno tejido de la bolsa, apenas visible. */
+   .weave {
+      background-color: #fbfcfa;
+      background-image:
+         repeating-linear-gradient(0deg, rgb(19 50 77 / 0.035) 0 1px, transparent 1px 4px),
+         repeating-linear-gradient(90deg, rgb(19 50 77 / 0.035) 0 1px, transparent 1px 4px);
+   }
    .btn {
-      @apply inline-flex items-center justify-center gap-2.5 rounded-[3px] px-6 py-3.5 text-base font-semibold transition-colors duration-150;
+      @apply inline-flex items-center justify-center gap-2.5 rounded-[3px] px-5 py-3 text-base font-semibold transition-colors duration-150;
+      font-stretch: 90%;
    }
    .btn-leaf {
       @apply btn bg-leaf text-white hover:bg-leaf-deep active:bg-leaf-ink;
    }
    .btn-line {
-      @apply btn border-2 border-ink/70 text-ink hover:bg-ink hover:text-white;
+      @apply btn border-2 border-ink/80 text-ink hover:bg-ink hover:text-white;
    }
    .field {
       @apply w-full rounded-[3px] border-2 border-rule bg-white px-3.5 py-3 text-base text-ink placeholder:text-ink-soft/70 focus:border-leaf focus:outline-none;
