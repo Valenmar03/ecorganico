@@ -2,9 +2,11 @@
 title: Fertilizante
 supplier: DiatomiD
 description: Fertilizante Orgánico 100% Tierra de Diatomeas
-summary: 65% óxido de silicio y más de 30 microelementos. Fortalece hojas, tallos y raíces.
-order: 2
 mainImg: Fertilizante.jpg
+images:
+   - Hola
+   - Chau
+   - Como Estas
 variants:
    - 2 kg.
    - 25 kg.

@@ -2,9 +2,11 @@
 title: Sanidad Animal
 supplier: DiatomiD
 description: Sanidad Animal 100% Tierra de Diatomeas
-summary: Parásitos internos y externos en animales de granja, y control de moscas en el entorno.
-order: 3
 mainImg: Insecticida.jpg
+images: 
+    - Hola
+    - Chau
+    - Como Estas
 variants: 
     - 20 kg.
 fullDescription: >

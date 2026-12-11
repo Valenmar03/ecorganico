@@ -5,12 +5,8 @@ export const productsSchema = z.object({
     title: z.string(),
     supplier: z.string(),
     description: z.string(),
-    /** Una línea concreta: para qué sirve y dónde se usa. */
-    summary: z.string().optional(),
-    /** Orden en la landing (menor primero). */
-    order: z.number().optional(),
     mainImg: z.string(),
-    images: z.array(z.string()).default([]),
+    images: z.array(z.string()),
     variants: z.array(z.string()),
     fullDescription: z.string(),
 })
