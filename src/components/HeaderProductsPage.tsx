@@ -75,12 +75,12 @@ export default function HeaderProductsPage({
                   <a
                      href={whatsappLink}
                      target="_blank"
-                     className="bg-green-200 md:hidden justify-center text-green-900 px-4 md:px-10 py-2 rounded hover:bg-green-300 duration-200 flex gap-2 items-center"
+                     className="bg-green-700 md:hidden justify-center text-white px-4 md:px-10 py-2 rounded hover:bg-green-800 duration-200 flex gap-2 items-center"
                   >
                      <img
                         src="/svg/Wpp.svg"
                         alt=""
-                        className="w-8"
+                        className="w-8 brightness-0 invert"
                      />
                      WhatsApp
                   </a>
@@ -88,9 +88,9 @@ export default function HeaderProductsPage({
                <a
                   href={whatsappLink}
                   target="_blank"
-                  className="bg-green-200 hidden md:flex text-green-900 px-4 md:px-10 py-2 rounded hover:bg-green-300 duration-200 gap-2 items-center justify-center"
+                  className="bg-green-700 hidden md:flex text-white px-4 md:px-10 py-2 rounded hover:bg-green-800 duration-200 gap-2 items-center justify-center"
                >
-                  <img src="/svg/Wpp.svg" alt="" className="w-8" />
+                  <img src="/svg/Wpp.svg" alt="" className="w-8 brightness-0 invert" />
                   WhatsApp
                </a>
             </nav>

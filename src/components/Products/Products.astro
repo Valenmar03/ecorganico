@@ -31,17 +31,10 @@ const products = ordenarProductos(await getCollection("products"));
                   seguridad.
                </p>
             </div>
-            <div class="flex flex-wrap gap-2 mx-auto justify-center w-4/5">
-                  <div class="flex flex-wrap justify-center gap-2">
-                     {products
-                        .filter(
-                           (product) =>
-                              product.data.supplier === "DiatomiD" && product
-                        )
-                        .map((product) => (
-                           <ProductCard product={product} />
-                        ))}
-                  </div>
+            <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+               {products
+                  .filter((product) => product.data.supplier === "DiatomiD")
+                  .map((product) => <ProductCard product={product} />)}
             </div>
          </div>
          <!-- <div class="py-14 bg-white">

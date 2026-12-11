@@ -21,11 +21,20 @@ import foto from "../assets/img/us.jpg";
             >. Trabajamos para promover prácticas agrícolas sostenibles, ofreciendo soluciones naturales que cuidan el medio ambiente y la salud de las personas. 
             Con un compromiso firme hacia la calidad y la confianza, nos esforzamos por brindar un servicio cercano y eficiente, ayudando a construir un futuro más verde y equilibrado.
          </p>
-         <div class="space-y-2 flex justify-around">
-            <Image src="/svg/Plant.svg" alt="" width={300} height={300} class="mr-3 w-20" />
-            <Image src="/svg/Truck.svg" alt="" width={300} height={300} class="mr-3 w-20" />
-            <Image src="/svg/People.svg" alt="" width={300} height={300} class="mr-3 w-20" />
-         </div>
+         <ul class="flex justify-around gap-2 text-center">
+            {
+               [
+                  { icono: "/svg/Plant.svg", texto: "Productos orgánicos" },
+                  { icono: "/svg/Truck.svg", texto: "Distribución" },
+                  { icono: "/svg/People.svg", texto: "Servicio cercano" },
+               ].map((i) => (
+                  <li class="flex flex-col items-center gap-2">
+                     <Image src={i.icono} alt="" width={300} height={300} class="w-14 md:w-20" />
+                     <span class="font-semibold text-sm md:text-lg">{i.texto}</span>
+                  </li>
+               ))
+            }
+         </ul>
       </div>
       <Image
          src={foto}
