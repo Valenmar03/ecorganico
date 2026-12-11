@@ -84,23 +84,6 @@
    .btn-line {
       @apply btn border-2 border-ink/80 text-ink hover:bg-ink hover:text-white;
    }
-   /* Chips de elección (producto, presentación). */
-   .chip {
-      @apply relative inline-flex cursor-pointer select-none items-center rounded-[3px] border-2 border-rule bg-white px-3.5 py-2 text-[0.95rem] font-semibold text-ink transition-colors duration-150 hover:border-leaf;
-      font-stretch: 88%;
-   }
-   .chip:has(input:checked) {
-      @apply border-leaf bg-leaf text-white;
-   }
-   .chip:has(input:focus-visible) {
-      outline: 3px solid var(--leaf);
-      outline-offset: 2px;
-   }
-   .chip input {
-      @apply absolute opacity-0;
-      inset: 0;
-      cursor: pointer;
-   }
    .field {
       @apply w-full rounded-[3px] border-2 border-rule bg-white px-3.5 py-3 text-base text-ink placeholder:text-ink-soft/70 focus:border-leaf focus:outline-none;
    }

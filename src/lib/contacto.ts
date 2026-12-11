@@ -10,8 +10,8 @@ export function whatsapp(mensaje: string = MENSAJE_GENERAL) {
 
 export function mensajeProducto(titulo: string, presentacion?: string) {
    return presentacion
-      ? `Hola! Quiero consultar por DiatomiD ${titulo}, presentación ${presentacion}. ¿Precio y disponibilidad?`
-      : `Hola! Quiero consultar por DiatomiD ${titulo}. ¿Qué presentaciones tienen y a qué precio?`;
+      ? `Hola! Quiero consultar por DiatomiD ${titulo}, presentación ${presentacion}.`
+      : `Hola! Quiero saber más sobre DiatomiD ${titulo}.`;
 }
 
 /** "5 kg." → "5 kg" para mostrar en chips. */
