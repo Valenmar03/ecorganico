@@ -29,7 +29,7 @@ const links = [
       </a>
 
       <nav aria-label="Principal" class="hidden md:block">
-         <ul class="flex items-center gap-8 text-[0.95rem] font-medium" style="font-stretch: 92%">
+         <ul class="flex items-center gap-8 text-[0.95rem] font-medium">
             {
                links.map((l) => (
                   <li>
@@ -67,7 +67,7 @@ const links = [
          {
             links.map((l) => (
                <li>
-                  <a href={l.href} class="type-sack block border-b border-rule py-4 text-3xl last:border-0 hover:text-leaf">
+                  <a href={l.href} class="type-sack block border-b border-rule py-4 text-2xl last:border-0 hover:text-leaf">
                      {l.label}
                   </a>
                </li>

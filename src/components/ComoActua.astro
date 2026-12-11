@@ -16,33 +16,31 @@ const puntos = [
 ];
 ---
 
-<section id="como-actua" class="on-dark relative overflow-hidden bg-leaf-deep text-white" aria-labelledby="como-titulo">
-   <div class="mx-auto grid max-w-page items-center gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-14">
-      <figure class="relative mx-auto w-full max-w-[30rem]">
-         <Diatomea class="diatomea w-full text-sprout" />
-         <figcaption class="mt-4 text-center text-sm text-white/70">
+<section id="como-actua" class="relative overflow-hidden bg-mist" aria-labelledby="como-titulo">
+   <div class="mx-auto grid max-w-page items-center gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 lg:px-14">
+      <figure class="relative mx-auto w-full max-w-[26rem]">
+         <Diatomea class="diatomea w-full text-leaf/70" />
+         <figcaption class="mt-4 text-center text-sm text-ink-soft">
             Una diatomea al microscopio (ilustración). La tierra de diatomeas son estos esqueletos fósiles de algas,
             molidos.
          </figcaption>
       </figure>
 
       <div>
-         <h2 id="como-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)]">
-            Actúa por contacto, <span class="text-sprout">no por veneno</span>
+         <h2 id="como-titulo" class="type-sack text-[clamp(2.4rem,4.6vw,3.75rem)] text-ink">
+            Actúa por contacto, <em>no por veneno</em>
          </h2>
-         <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-white/85">
+         <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-ink-soft">
             La tierra de diatomeas son restos fosilizados de algas unicelulares. Al microscopio, cada partícula es una
             estructura de sílice llena de poros y bordes filosos: por eso absorbe líquidos y por eso los insectos no la
             resisten.
          </p>
-         <dl class="mt-10 divide-y divide-white/20 border-y border-white/20">
+         <dl class="mt-10 divide-y divide-ink/15 border-y border-ink/15">
             {
                puntos.map((p) => (
                   <div class="grid gap-1 py-5 sm:grid-cols-[15rem_1fr] sm:gap-8">
-                     <dt class="text-xl font-bold leading-snug" style="font-stretch: 85%">
-                        {p.t}
-                     </dt>
-                     <dd class="leading-relaxed text-white/80">{p.d}</dd>
+                     <dt class="font-serif text-xl font-semibold leading-snug text-ink">{p.t}</dt>
+                     <dd class="leading-relaxed text-ink-soft">{p.d}</dd>
                   </div>
                ))
             }

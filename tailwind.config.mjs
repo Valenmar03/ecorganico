@@ -4,16 +4,17 @@ export default {
    theme: {
       extend: {
          colors: {
-            // Mineral: el blanco frío de la tierra de diatomeas y de la bolsa tejida.
-            chalk: "#EEF2EC",
-            sack: "#FBFCFA",
+            // Blanco hueso cálido, con verdes apagados de campo.
+            chalk: "#F7F5F0",
+            sack: "#FFFFFF",
+            mist: "#E3EBDC",
+            tile: "#EEF1E8",
             // Verde de la impresión de la bolsa DiatomiD.
-            leaf: { DEFAULT: "#17793A", deep: "#0D4F25", ink: "#08361A" },
-            // Verde claro del logo, solo sobre fondos oscuros.
+            leaf: { DEFAULT: "#17793A", deep: "#0F5A2A", ink: "#0A4220" },
             sprout: "#A6D66F",
-            // Azul tinta del logo Ecorganico: texto y pie.
-            ink: { DEFAULT: "#13324D", soft: "#3E5A70", deep: "#0B2236" },
-            rule: "#C9D3C6",
+            // Verde casi negro para texto y pie.
+            ink: { DEFAULT: "#17331F", soft: "#3F5547", deep: "#0F2217" },
+            rule: "#D8DDD0",
          },
          gridTemplateRows: {
             layout: "auto 1fr auto",
@@ -23,7 +24,8 @@ export default {
          },
       },
       fontFamily: {
-         sans: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
+         sans: ['"Inter Variable"', "system-ui", "sans-serif"],
+         serif: ['"Fraunces Variable"', "Georgia", "serif"],
       },
    },
    plugins: [require("@tailwindcss/typography")],
