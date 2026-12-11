@@ -70,7 +70,10 @@ export default function HeaderProductsPage({
                         </a>
                      </li>
                      <DropdownNav supplier="DiatomiD" products={products} />
-                     <DropdownNav supplier="Nutrigea" products={products} />
+                     {/* Se muestra sola si hay productos de Nutrigea en src/content/products. */}
+                     {nutrigeaExists && (
+                        <DropdownNav supplier="Nutrigea" products={products} />
+                     )}
                   </ul>
                   <a
                      href={whatsappLink}
