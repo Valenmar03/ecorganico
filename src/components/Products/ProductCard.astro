@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { imagenProducto } from "../../lib/imagenes";
 const { product } = Astro.props;
 const { id } = product;
 const { title, description, mainImg } = product.data;
@@ -9,17 +10,17 @@ const { title, description, mainImg } = product.data;
    <div class="overflow-hidden">
       <a class="cursor-pointer" href={`/product/${id}`}>
          <Image
-            src={`/img/main/${mainImg}`}
+            src={imagenProducto(mainImg)}
             alt={`Imagen ${title}`}
-            width={300}
-            height={300}
+            widths={[300, 600]}
+            sizes="(min-width: 768px) 18rem, 90vw"
             class="w-full hover:scale-110 duration-300"
             transition:name={`img-${title}`}
          />
       </a>
    </div>
    <div
-      class="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black/70 via-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-3"
+      class="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black/70 via-black/70 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-3"
    >
       <div class="flex flex-col w-full text-white">
          <p class=" text-xl font-semibold">{title}</p>

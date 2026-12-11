@@ -1,11 +1,12 @@
 ---
 import { getCollection } from "astro:content";
 import ProductCard from "./ProductCard.astro";
+import { ordenarProductos } from "../../lib/imagenes";
 
-const products = await getCollection("products");
+const products = ordenarProductos(await getCollection("products"));
 ---
 
-<section id="productos" class="flex flex-col w-full justify-around gap-10">
+<section class="flex flex-col w-full justify-around gap-10">
   
          <div class="py-14">
             <div class="mx-auto space-y-5 mb-12">
@@ -19,7 +20,7 @@ const products = await getCollection("products");
                   llamadas diatomeas. Este mineral se utiliza principalmente
                   como{" "}
                   <strong class="text-green-800">insecticida ecológico</strong>{" "}
-                  y<strong class="text-green-800">fertilizante natural</strong>.
+                  y{" "}<strong class="text-green-800">fertilizante natural</strong>.
                   Al ser un producto natural y no tóxico, Diatomid es{" "}
                   <strong class="text-green-600">seguro</strong> para{" "}
                   <strong class="text-green-600">

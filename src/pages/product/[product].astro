@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import type { Product } from "../../content.config";
+import { imagenProducto } from "../../lib/imagenes";
 import Layout from "../../layouts/Layout.astro";
 import HeaderProductsPage from "../../components/HeaderProductsPage.tsx";
 import DescriptionText from "../../components/Products/DescriptionText.tsx";
@@ -29,15 +30,15 @@ const {
 } = product.data;
 ---
 
-<Layout title={title}>
+<Layout title={`${supplier} ${title}`} description={`${description}. Consultanos por WhatsApp.`}>
    <HeaderProductsPage client:load products={products} />
    <main class="mt-20 md:mb-10 md:w-4/6 mx-auto bg-white p-10 rounded-md shadow-lg">
       <section class="flex flex-col xl:flex-row md:justify-between gap-10">
          <Image
-            src={`/img/main/${mainImg}`}
+            src={imagenProducto(mainImg)}
             alt={`Imagen ${title}`}
-            width={300}
-            height={300}
+            width={800}
+            height={800}
             class="rounded-md w-full xl:w-1/2 md:max-w-7xl object-cover"
             transition:name={`img-${title}`}
          />

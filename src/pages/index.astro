@@ -4,14 +4,29 @@ import ProductsSection from "../components/ProductsSection.astro";
 import Nosotros from "../components/Nosotros.astro";
 import Contacto from "../components/Contacto.astro";
 import Header from "../components/Header.tsx";
+import { Image } from "astro:assets";
+import hero from "../assets/img/hero-img.jpg";
+import tractor from "../assets/img/truckField.jpg";
 ---
 
-<Layout title="Inicio">
+<Layout
+   title="Fertilizantes e insecticidas orgánicos"
+   description="Productos orgánicos DiatomiD: tierra de diatomeas como insecticida, fertilizante, sanidad animal y absorbente industrial. Escribinos por WhatsApp."
+>
    <Header client:load />
    <section
       id="inicio"
-      class="bg-[url('/img/hero-img.jpg')] bg-cover bg-center h-screen flex items-center relative"
+      class="h-screen flex items-center relative"
    >
+      <Image
+         src={hero}
+         alt="Campo de cultivo al atardecer"
+         widths={[640, 1024, 1600, 2400]}
+         sizes="100vw"
+         loading="eager"
+         fetchpriority="high"
+         class="absolute inset-0 w-full h-full object-cover"
+      />
       <div
          class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40"
       >
@@ -31,10 +46,15 @@ import Header from "../components/Header.tsx";
       </div>
    </section>
    <Nosotros />
-   <div
-      class="bg-[url('/img/truckField.jpg')] bg-cover h-72 bg-center bg-opacity-65"
-   >
-      <div class="w-full bg-black h-full bg-opacity-50"></div>
+   <div class="relative h-72">
+      <Image
+         src={tractor}
+         alt="Tractor trabajando en el campo"
+         widths={[640, 1024, 1600, 2400]}
+         sizes="100vw"
+         class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
    </div>
    <ProductsSection />
    <div class="bg-green-800 bg-cover h-16"></div>

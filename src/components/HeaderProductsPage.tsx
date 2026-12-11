@@ -51,9 +51,11 @@ export default function HeaderProductsPage({
                   </a>
                   <button
                      className="md:hidden"
+                     aria-label={openNav ? "Cerrar menú" : "Abrir menú"}
+                     aria-expanded={openNav}
                      onClick={() => setOpenNav(!openNav)}
                   >
-                     <img src="/svg/Menu.svg" alt="Menu svg" className="w-8" />
+                     <img src="/svg/Menu.svg" alt="" className="w-8" />
                   </button>
                </div>
                <div
@@ -77,7 +79,7 @@ export default function HeaderProductsPage({
                   >
                      <img
                         src="/svg/Wpp.svg"
-                        alt="WhatsApp Svg"
+                        alt=""
                         className="w-8"
                      />
                      WhatsApp
@@ -88,7 +90,7 @@ export default function HeaderProductsPage({
                   target="_blank"
                   className="bg-green-200 hidden md:flex text-green-900 px-4 md:px-10 py-2 rounded hover:bg-green-300 duration-200 gap-2 items-center justify-center"
                >
-                  <img src="/svg/Wpp.svg" alt="WhatsApp Svg" className="w-8" />
+                  <img src="/svg/Wpp.svg" alt="" className="w-8" />
                   WhatsApp
                </a>
             </nav>

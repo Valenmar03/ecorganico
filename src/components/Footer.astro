@@ -4,6 +4,7 @@ const phoneNumber = "+5491159606813";
 const defaultMessage = encodeURIComponent(
    "Hola! Me gustaría recibir más información sobre sus productos."
 );
+const anio = new Date().getFullYear();
 const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 ---
 
@@ -12,16 +13,23 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
       <!-- Sección: Información de Contacto -->
       <div>
          <h3 class="text-xl font-bold mb-4 text-white">Contacto</h3>
-         <p><strong>Email:</strong> ecorganico.distribuidora@gmail.com</p>
-         <p><strong>Teléfono:</strong> +54 9 11 5960-6813</p>
+         <p>
+            <strong>Email:</strong>
+            <a href="mailto:ecorganico.distribuidora@gmail.com" class="hover:text-gray-200">ecorganico.distribuidora@gmail.com</a>
+         </p>
+         <p>
+            <strong>Teléfono:</strong>
+            <a href="tel:+5491159606813" class="hover:text-gray-200">+54 9 11 5960-6813</a>
+         </p>
 
          <a
             href={whatsappLink}
             target="_blank"
+            rel="noopener noreferrer"
             class="flex items-center gap-2 hover:text-gray-200"
             ><Image
                src="/svg/Wpp.svg"
-               alt="WhatsApp Svg"
+               alt=""
                width={300}
                height={300}
                class="w-8"
@@ -32,15 +40,15 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
       <div>
          <h3 class="text-xl font-bold mb-4 text-white">Enlaces Rápidos</h3>
          <ul class="space-y-2">
-            <li><a href="#inicio" class="hover:text-green-400">Inicio</a></li>
+            <li><a href="/#inicio" class="hover:text-green-400">Inicio</a></li>
             <li>
-               <a href="#productos" class="hover:text-green-400">Productos</a>
+               <a href="/#productos" class="hover:text-green-400">Productos</a>
             </li>
             <li>
-               <a href="#nosotros" class="hover:text-green-400">Nosotros</a>
+               <a href="/#nosotros" class="hover:text-green-400">Nosotros</a>
             </li>
             <li>
-               <a href="#contacto" class="hover:text-green-400">Contacto</a>
+               <a href="/#contacto" class="hover:text-green-400">Contacto</a>
             </li>
          </ul>
       </div>
@@ -48,6 +56,6 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 
    <!-- Línea de Separación -->
    <div class="border-t border-gray-700 mt-8 text-center text-sm pt-4">
-      <p>&copy; Valentín Martinez 2024 Ecorganico. Derechos reservados.</p>
+      <p>&copy; {anio} Ecorganico. Derechos reservados.</p>
    </div>
 </footer>
