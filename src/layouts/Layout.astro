@@ -1,46 +1,42 @@
 ---
-import "../styles/global.css";
-import Footer from "../components/Footer.astro";
-
-interface Props {
-   title: string;
-   description?: string;
-   image?: string;
-}
-
+import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
 const {
-   title,
-   description = "Productos orgánicos DiatomiD: tierra de diatomeas como insecticida, fertilizante, sanidad animal y absorbente industrial. Escribinos por WhatsApp.",
-   image = "/og.jpg",
-} = Astro.props;
-const fullTitle = `${title} · Ecorganico`;
-const ogImage = new URL(image, Astro.url).href;
+	title,
+	description = 'Productos orgánicos DiatomiD: tierra de diatomeas como insecticida, fertilizante, sanidad animal y absorbente industrial. Escribinos por WhatsApp.',
+} = Astro.props
+const fullTitle = `${title} - Ecorganico`
 ---
-
 <!doctype html>
 <html lang="es-AR">
-   <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <meta name="theme-color" content="#17793A" />
-      <link rel="icon" type="image/png" href="/Logo.png" />
-      <link rel="apple-touch-icon" href="/Logo.png" />
-      <meta property="og:type" content="website" />
-      <meta property="og:locale" content="es_AR" />
-      <meta property="og:site_name" content="Ecorganico" />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <slot name="head" />
-   </head>
-   <body class="grid min-h-[100dvh] grid-cols-[minmax(0,1fr)] grid-rows-layout">
-      <slot name="header" />
-      <main id="contenido">
-         <slot />
-      </main>
-      <Footer />
-   </body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/Logo.png" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:site_name" content="Ecorganico" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+		<ClientRouter/>
+	</head>
+	<body class="font-outfit bg-gray-100 grid min-h-[100dvh] grid-rows-layout">
+		<slot/>
+		<Footer/>
+	</body>
 </html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+		scroll-behavior: smooth;
+	}
+</style>

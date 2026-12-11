@@ -1,118 +1,131 @@
 ---
-import Icon from "./Icon.astro";
-import { EMAIL, TELEFONO, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
+import { Image } from "astro:assets";
+const phoneNumber = '+5491159606813';
+const email = 'ecorganico.distribuidora@gmail.com';
+const defaultMessage = encodeURIComponent('Hola! Me gustaría recibir más información sobre sus productos.');
+const whatsappLink = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 ---
 
-<section id="contacto" class="border-t border-rule bg-sack" aria-labelledby="contacto-titulo">
-   <div class="mx-auto grid max-w-page gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-2 lg:gap-20 lg:px-14">
-      <div>
-         <h2 id="contacto-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)] text-ink">
-            <span class="text-leaf">Hablemos</span>
-         </h2>
-         <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-soft">
-            Contanos qué necesitás o qué querés saber de DiatomiD. Escribinos por el canal que te quede más cómodo y te respondemos a la brevedad.
-         </p>
-         <ul class="mt-10 border-t-2 border-ink">
-            <li class="border-b border-rule">
-               <a
-                  href={whatsapp()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group flex items-center gap-4 py-5 hover:text-leaf"
-               >
-                  <Icon name="whatsapp" size={28} class="text-leaf" />
-                  <span>
-                     <span class="type-label block text-xs text-ink-soft">WhatsApp y teléfono</span>
-                     <span class="tabular text-xl font-semibold md:text-2xl">{TELEFONO_VISIBLE}</span>
-                  </span>
-               </a>
-            </li>
-            <li class="border-b border-rule">
-               <a href={`mailto:${EMAIL}`} class="flex items-center gap-4 py-5 hover:text-leaf">
-                  <Icon name="mail" size={28} class="text-leaf" />
-                  <span class="min-w-0">
-                     <span class="type-label block text-xs text-ink-soft">Email</span>
-                     <span class="block break-words text-lg font-semibold md:text-xl">{EMAIL}</span>
-                  </span>
-               </a>
-            </li>
-         </ul>
+<section id="contacto" class="bg-gray-50 py-16 scroll-mt-[5rem]">
+    <div class="container mx-auto px-6 lg:px-20">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl sm:text-5xl uppercase font-bold text-gray-800">Contactanos</h2>
+        <p class="text-gray-700 mt-4 text-lg">
+          <span class="text-green-700 font-semibold">¿Tenés alguna consulta?</span> Estamos acá para ayudarte con cualquier duda sobre nuestros productos orgánicos.
+        </p>
       </div>
-
-      <form class="weave self-start border-2 border-ink/85 p-6 sm:p-8" data-contacto novalidate>
-         <h3 class="type-sack text-4xl text-ink">Dejanos tu mensaje</h3>
-         <p class="mt-2 text-ink-soft">Lo enviamos por WhatsApp o por email, como prefieras.</p>
-         <div class="mt-6 space-y-5">
-            <label class="block">
-               <span class="mb-1.5 block font-semibold">Nombre</span>
-               <input type="text" name="nombre" autocomplete="name" required class="field" placeholder="Tu nombre" />
-            </label>
-            <label class="block">
-               <span class="mb-1.5 block font-semibold">Localidad <span class="font-normal text-ink-soft">(opcional)</span></span>
-               <input type="text" name="localidad" autocomplete="address-level2" class="field" placeholder="Ej.: Luján, Buenos Aires" />
-            </label>
-            <label class="block">
-               <span class="mb-1.5 block font-semibold">Mensaje</span>
-               <textarea
-                  name="mensaje"
-                  rows="4"
-                  required
-                  class="field min-h-[7rem] resize-y"
-                  placeholder="Qué producto te interesa, para qué lo vas a usar, qué cantidad…"></textarea>
-            </label>
-         </div>
-         <p class="mt-4 hidden text-sm font-semibold text-red-700" role="alert" data-error>
-            Completá tu nombre y el mensaje para poder enviarlo.
-         </p>
-         <div class="mt-6 flex flex-wrap gap-3">
-            <button type="submit" value="whatsapp" class="btn-leaf">
-               <Icon name="whatsapp" size={20} />
-               Enviar por WhatsApp
-            </button>
-            <button type="submit" value="email" class="btn-line">
-               <Icon name="mail" size={20} />
-               Enviar por email
-            </button>
-         </div>
-      </form>
-   </div>
-</section>
+  
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white p-8 shadow-xl rounded-lg flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-800 mb-4">Información de Contacto</h3>
+          <p class="text-gray-600 mb-6 ">
+            Comunicate con nosotros mediante los siguientes canales. Te responderemos a la brevedad.
+          </p>
+          <div class="flex flex-col flex-1 justify-between gap-6 text-lg">
+            <div class="space-y-8">
+            <p class="flex flex-wrap items-center gap-2 text-gray-700">
+              <Image src="/svg/Mail.svg" alt="" width={300} height={300} class="w-8" />
+              <strong class="mr-1">Email:</strong>
+              <a href={`mailto:${email}`} class="break-all hover:text-green-700">{email}</a>
+            </p>
+            <p class="flex items-center gap-2 text-gray-700">
+              <Image src="/svg/Phone.svg" alt="" width={300} height={300} class="w-8"/>
+              <strong class="mr-1">Teléfono:</strong>
+              <a href={`tel:${phoneNumber}`} class="hover:text-green-700">+54 9 11 5960-6813</a>
+            </p>
+            </div>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex justify-center items-center gap-2 w-full text-lg bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 duration-200 mt-auto"
+            >
+              <img src="/svg/Wpp.svg" alt="" class="w-8 brightness-0 invert" loading="lazy">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+  
+        <div class="bg-white p-8 shadow-xl rounded-lg">
+          <h3 class="text-3xl font-bold text-gray-800 mb-4">Enviános un mensaje</h3>
+          <form data-contacto>
+            <div class="mb-4 text-lg">
+              <label for="nombre" class="block text-gray-700">Nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                autocomplete="name"
+                placeholder="Tu nombre"
+                class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div class="mb-4 text-lg">
+              <label for="email" class="block text-gray-700">Email <span class="text-gray-500 text-base">(opcional)</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Tu correo electrónico"
+                class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div class="mb-4 text-lg">
+              <label for="mensaje" class="block text-gray-700">Mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                required
+                placeholder="Escribí tu mensaje acá..."
+                class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500 min-h-[80px] max-h-[100px]"
+              ></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                value="whatsapp"
+                class="w-full text-lg bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 duration-200"
+              >
+                Enviar por WhatsApp
+              </button>
+              <button
+                type="submit"
+                value="email"
+                class="w-full text-lg border border-green-700 text-green-800 px-4 py-2 rounded hover:bg-green-50 duration-200"
+              >
+                Enviar por email
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <script>
-   import { EMAIL, whatsapp } from "../lib/contacto";
+  const phone = '5491159606813';
+  const email = 'ecorganico.distribuidora@gmail.com';
 
-   const form = document.querySelector<HTMLFormElement>("[data-contacto]");
-   if (form) {
-      const error = form.querySelector<HTMLElement>("[data-error]")!;
-      form.addEventListener("submit", (e) => {
-         e.preventDefault();
-         const via = (e.submitter as HTMLButtonElement | null)?.value ?? "whatsapp";
-         const datos = new FormData(form);
-         const nombre = String(datos.get("nombre") ?? "").trim();
-         const localidad = String(datos.get("localidad") ?? "").trim();
-         const mensaje = String(datos.get("mensaje") ?? "").trim();
-         if (!nombre || !mensaje) {
-            error.classList.remove("hidden");
-            form.querySelectorAll<HTMLInputElement>("[required]").forEach((el) => {
-               if (!el.value.trim()) el.setAttribute("aria-invalid", "true");
-            });
-            form.querySelector<HTMLInputElement>("[aria-invalid='true']")?.focus();
-            return;
-         }
-         error.classList.add("hidden");
-         form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-         const texto = `Hola! Soy ${nombre}${localidad ? `, de ${localidad}` : ""}.\n\n${mensaje}`;
-         if (via === "email") {
-            location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Consulta de ${nombre}`)}&body=${encodeURIComponent(texto)}`;
-         } else {
-            window.open(whatsapp(texto), "_blank", "noopener");
-         }
-      });
-   }
+  // astro:page-load corre en la carga inicial y después de cada navegación (ClientRouter).
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-contacto]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const via = (e.submitter as HTMLButtonElement | null)?.value ?? 'whatsapp';
+      const datos = new FormData(form);
+      const nombre = String(datos.get('nombre') ?? '').trim();
+      const correo = String(datos.get('email') ?? '').trim();
+      const mensaje = String(datos.get('mensaje') ?? '').trim();
+      const texto = `Hola! Soy ${nombre}${correo ? ` (${correo})` : ''}.\n\n${mensaje}`;
+      if (via === 'email') {
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`Consulta de ${nombre}`)}&body=${encodeURIComponent(texto)}`;
+      } else {
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      }
+    });
+  });
 </script>
-
-<style>
-   [aria-invalid="true"] {
-      border-color: rgb(185 28 28);
-   }
-</style>

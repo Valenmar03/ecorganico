@@ -1,18 +1,61 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import ComoActua from "../components/ComoActua.astro";
-import Productos from "../components/Productos.astro";
+import ProductsSection from "../components/ProductsSection.astro";
 import Nosotros from "../components/Nosotros.astro";
 import Contacto from "../components/Contacto.astro";
+import Header from "../components/Header.tsx";
+import { Image } from "astro:assets";
+import hero from "../assets/img/hero-img.jpg";
+import tractor from "../assets/img/truckField.jpg";
 ---
 
-<Layout title="DiatomiD, tierra de diatomeas">
-   <Header slot="header" />
-   <Hero />
+<Layout
+   title="Fertilizantes e insecticidas orgánicos"
+   description="Productos orgánicos DiatomiD: tierra de diatomeas como insecticida, fertilizante, sanidad animal y absorbente industrial. Escribinos por WhatsApp."
+>
+   <Header client:load />
+   <section
+      id="inicio"
+      class="h-screen flex items-center relative"
+   >
+      <Image
+         src={hero}
+         alt="Campo de cultivo al atardecer"
+         widths={[640, 1024, 1600, 2400]}
+         sizes="100vw"
+         loading="eager"
+         fetchpriority="high"
+         class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div
+         class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40"
+      >
+         <div class="container mx-auto text-center text-white px-6">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+               Fertilizantes e Insecticidas Orgánicos
+            </h1>
+            <p class="text-lg md:text-2xl mb-8">
+               Soluciones 100% naturales para un mundo mejor.
+            </p>
+            <a
+               href="#productos"
+               class="bg-green-700 text-white px-6 py-3 rounded-md text-lg font-semibold hover:bg-green-800 duration-200"
+               >Conocé Nuestros Productos</a
+            >
+         </div>
+      </div>
+   </section>
    <Nosotros />
-   <ComoActua />
-   <Productos />
+   <div class="relative h-72">
+      <Image
+         src={tractor}
+         alt="Tractor trabajando en el campo"
+         widths={[640, 1024, 1600, 2400]}
+         sizes="100vw"
+         class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+   </div>
+   <ProductsSection />
    <Contacto />
 </Layout>

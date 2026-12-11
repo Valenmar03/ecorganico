@@ -1,32 +1,47 @@
 ---
 import { Image } from "astro:assets";
-import foto from "../assets/us.jpg";
+import foto from "../assets/img/us.jpg";
+
 ---
 
-<section id="nosotros" class="bg-chalk" aria-labelledby="nosotros-titulo">
-   <div class="mx-auto grid max-w-page items-center gap-10 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20 lg:px-14">
+<section id="nosotros" class="bg-green-100 p-10 md:p-20 scroll-mt-[5rem]">
+   <h2 class="text-center text-5xl uppercase font-bold mb-10 text-green-950">
+      ¿Quiénes Somos?
+   </h2>
+   <div
+      class="flex flex-col 2xl:flex-row w-full gap-10 justify-between md:w-2/3 mx-auto md:gap-20 items-center text-green-900"
+   >
+      <div class="space-y-5 text-xl">
+         <p class="text-lg md:text-xl prose text-green-900 whitespace-pre-line">
+            Somos una empresa familiar dedicada a la <span class="font-semibold"
+            >distribución</span
+         > de
+            fertilizantes e insecticidas <span class="font-semibold"
+               >orgánicos</span
+            >. Trabajamos para promover prácticas agrícolas sostenibles, ofreciendo soluciones naturales que cuidan el medio ambiente y la salud de las personas. 
+            Con un compromiso firme hacia la calidad y la confianza, nos esforzamos por brindar un servicio cercano y eficiente, ayudando a construir un futuro más verde y equilibrado.
+         </p>
+         <ul class="flex justify-around gap-2 text-center">
+            {
+               [
+                  { icono: "/svg/Plant.svg", texto: "Productos orgánicos" },
+                  { icono: "/svg/Truck.svg", texto: "Distribución" },
+                  { icono: "/svg/People.svg", texto: "Servicio cercano" },
+               ].map((i) => (
+                  <li class="flex flex-col items-center gap-2">
+                     <Image src={i.icono} alt="" width={300} height={300} class="w-14 md:w-20" />
+                     <span class="font-semibold text-sm md:text-lg">{i.texto}</span>
+                  </li>
+               ))
+            }
+         </ul>
+      </div>
       <Image
          src={foto}
          alt="Trabajo en el campo, entre cultivos"
-         widths={[600, 900, 1300]}
-         sizes="(min-width: 1024px) 50vw, 100vw"
-         class="aspect-[3/2] w-full object-cover"
+         widths={[400, 512, 800]}
+         sizes="(min-width: 768px) 32rem, 90vw"
+         class="w-[32rem] rounded-md"
       />
-      <div>
-         <h2 id="nosotros-titulo" class="type-sack text-[clamp(2.8rem,5.4vw,4.5rem)] text-ink">
-            Una <span class="text-leaf">pyme</span>
-         </h2>
-         <div class="mt-6 max-w-[36rem] space-y-4 text-lg leading-relaxed text-ink-soft">
-            <p>
-               Somos una empresa familiar dedicada a la distribución de fertilizantes e insecticidas orgánicos.
-               Trabajamos para promover prácticas agrícolas sostenibles, con soluciones naturales que cuidan el medio
-               ambiente y la salud de las personas.
-            </p>
-            <p>
-               Con un compromiso firme hacia la calidad y la confianza, nos esforzamos por brindar un servicio
-               cercano y eficiente, ayudando a construir un futuro más verde y equilibrado.
-            </p>
-         </div>
-      </div>
    </div>
 </section>

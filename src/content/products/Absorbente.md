@@ -2,9 +2,11 @@
 title: Absorbente Industrial
 supplier: DiatomiD
 description: Absorbente Industrial 100% Tierra de Diatomeas
-summary: Derrames de aceites, combustibles y químicos en talleres e industria. Además, antideslizante.
-order: 4
 mainImg: Absorbente.jpg
+images:
+   - Hola
+   - Chau
+   - Como Estas
 variants:
    - 5 kg.
    - 25 kg.
