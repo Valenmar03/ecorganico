@@ -7,10 +7,10 @@ import { EMAIL, TELEFONO, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
    <div class="mx-auto grid max-w-page gap-12 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-2 lg:gap-20 lg:px-14">
       <div>
          <h2 id="contacto-titulo" class="type-sack text-[clamp(2.8rem,6vw,5rem)] text-ink">
-            ¿Tenés una <span class="text-leaf">consulta?</span>
+            <span class="text-leaf">Hablemos</span>
          </h2>
          <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-soft">
-            Escribinos por el canal que te quede más cómodo. Te respondemos a la brevedad.
+            Contanos qué necesitás o qué querés saber de DiatomiD. Escribinos por el canal que te quede más cómodo y te respondemos a la brevedad.
          </p>
          <ul class="mt-10 border-t-2 border-ink">
             <li class="border-b border-rule">
@@ -22,16 +22,7 @@ import { EMAIL, TELEFONO, TELEFONO_VISIBLE, whatsapp } from "../lib/contacto";
                >
                   <Icon name="whatsapp" size={28} class="text-leaf" />
                   <span>
-                     <span class="type-label block text-xs text-ink-soft">WhatsApp</span>
-                     <span class="tabular text-xl font-semibold md:text-2xl">{TELEFONO_VISIBLE}</span>
-                  </span>
-               </a>
-            </li>
-            <li class="border-b border-rule">
-               <a href={`tel:${TELEFONO}`} class="flex items-center gap-4 py-5 hover:text-leaf">
-                  <Icon name="phone" size={28} class="text-leaf" />
-                  <span>
-                     <span class="type-label block text-xs text-ink-soft">Teléfono</span>
+                     <span class="type-label block text-xs text-ink-soft">WhatsApp y teléfono</span>
                      <span class="tabular text-xl font-semibold md:text-2xl">{TELEFONO_VISIBLE}</span>
                   </span>
                </a>

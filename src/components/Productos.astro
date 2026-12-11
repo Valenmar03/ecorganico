@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import { imagenProducto, productosOrdenados } from "../lib/productos";
-import { limpiarPresentacion, mensajeProducto, whatsapp } from "../lib/contacto";
+import { limpiarPresentacion } from "../lib/contacto";
 
 const productos = await productosOrdenados();
 ---
@@ -14,7 +14,7 @@ const productos = await productosOrdenados();
             Un mineral, <span class="text-leaf">cuatro usos</span>
          </h2>
          <p class="max-w-[34rem] text-lg leading-relaxed text-ink-soft lg:justify-self-end">
-            Todos son 100% tierra de diatomeas, seguros para personas, animales y plantas. Cambia la molienda, la
+            Todos son 100% tierra de diatomeas, aptos para personas, animales y plantas. Cambia la molienda, la
             presentación y el modo de uso.
          </p>
       </div>
@@ -51,16 +51,7 @@ const productos = await productosOrdenados();
                         </ul>
                      </div>
                      <div class="flex flex-wrap gap-2 md:col-span-3 lg:col-span-1 lg:flex-col lg:items-stretch">
-                        <a
-                           href={whatsapp(mensajeProducto(p.data.title))}
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-leaf !py-2.5"
-                        >
-                           <Icon name="whatsapp" size={20} />
-                           Consultar
-                        </a>
-                        <a href={`/product/${p.id}`} class="btn-line !py-2">
+                        <a href={`/product/${p.id}`} class="btn-leaf !py-2.5">
                            Ver ficha
                            <Icon name="arrow" size={18} />
                         </a>
